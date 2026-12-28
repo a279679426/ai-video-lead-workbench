@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采集当前抖音页</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <h1>采集当前抖音页</h1>
+  <p>打开抖音搜索结果、作品评论区或自己的公开作品页，再点采集。</p>
+  <label>本机绑定码<input id="key" type="password" autocomplete="off" placeholder="从工作台账号页复制"></label>
+  <button id="collect">采集当前页面</button>
+  <p id="status" role="status"></p>
+  <a href="http://127.0.0.1:4317/?%E6%8A%96%E9%9F%B3=account" target="_blank" rel="noreferrer">打开工作台连接设置</a>
+</main>
+<script src="popup.js" type="module"></script>
+</html>

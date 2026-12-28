@@ -1,0 +1,10 @@
+body { font: 14px system-ui, sans-serif; color: #142238; margin: 0; min-width: 295px; }
+main { padding: 15px; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+p { line-height: 1.55; color: #45536a; }
+label { display: grid; gap: 6px; }
+input, button { box-sizing: border-box; width: 100%; padding: 9px; border-radius: 7px; font: inherit; }
+input { border: 1px solid #b3bdcb; }
+button { margin-top: 10px; background: #9b3411; color: white; border: 0; cursor: pointer; }
+button:disabled { opacity: .7; cursor: wait; }
+a { color: #214ca0; }

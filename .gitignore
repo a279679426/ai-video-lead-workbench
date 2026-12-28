@@ -1,0 +1,17 @@
+.env
+.env.local
+.env.*.local
+data/backups/
+data/workbench.sqlite*
+data/spaces/
+node_modules/
+__pycache__/
+data/collector-state.json
+data/radar-candidates*.json
+data/radar-config.json
+data/*.tmp
+data/generated-videos/
+data/projects.json
+data/douyin-operations.json*
+data/douyin-browser-profile/
+.DS_Store

@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="每天发现低粉爆款、疑似新号和最适合你的短视频选题。"
+    />
+    <title>每日对标雷达 · AI内容获客工作台</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/douyin-operations.css" />
+    <link rel="stylesheet" href="/workspaces.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="每日对标雷达首页">
+          <span class="brand-mark">R</span>
+          <span>
+            <strong>每日对标雷达</strong>
+            <small>CONTENT INTELLIGENCE</small>
+          </span>
+        </a>
+
+        <div class="space-switch">
+          <label for="spaceSelect">当前工作空间</label>
+          <select id="spaceSelect" disabled><option>加载中…</option></select>
+          <div><button data-space-tab="spaces">管理空间</button><button data-space-tab="history">历史归档</button></div>
+          <div><button data-space-tab="model">模型用量</button><button data-space-tab="schedule">定时任务</button></div>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <p class="nav-group-label">找内容</p>
+          <button class="nav-item active" data-view="daily">
+            <i>01</i><span>推荐首页</span><b id="navShootCount">0</b>
+          </button>
+          <button class="nav-item" data-view="pool">
+            <i>03</i><span>内容线索池</span><b id="navPoolCount">0</b>
+          </button>
+          <button class="nav-item" data-view="accounts">
+            <i>04</i><span>对标博主</span><b id="navAccountCount">0</b>
+          </button>
+          <button class="nav-item nav-operations" data-view="operations">
+            <i aria-hidden="true">抖</i><span>抖音运营</span>
+          </button>
+          <button class="nav-item" data-view="monitor">
+            <i>07</i><span>监控配置</span>
+          </button>
+          <p class="nav-group-label">做内容</p>
+          <button class="nav-item" data-view="rewrite">
+            <i>05</i><span>原创改写台</span>
+          </button>
+          <button class="nav-item" data-view="studio">
+            <i>06</i><span>口播生产线</span>
+          </button>
+          <button class="nav-item" data-view="videoDiagnosis">
+            <i>09</i><span>视频诊断</span>
+          </button>
+          <p class="nav-group-label">账号与交付</p>
+          <button class="nav-item" data-view="profile">
+            <i>02</i><span>个人档案</span>
+          </button>
+          <button class="nav-item" data-view="loop">
+            <i>08</i><span>发布复盘</span>
+          </button>
+          <button class="nav-item" data-view="delivery">
+            <i>10</i><span>客户交付</span><b id="navProjectCount">0</b>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <div class="live-line">
+            <span class="pulse"></span>
+            <strong id="modelStatus">检测分析引擎</strong>
+          </div>
+          <p>抖音、小红书核心监测<br />快手实验源 · B站长内容信号</p>
+          <button id="runRadarSidebar">重新排名现有数据</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayEyebrow">RECOMMENDATION HOME</p>
+            <h1 id="viewTitle">根据你的账号档案，寻找真正模仿得来的内容</h1>
+          </div>
+          <div class="top-actions">
+            <button class="button secondary" id="findFeature">找功能 <kbd>⌘K</kbd></button>
+            <div class="freshness">
+              <span>报告更新</span>
+              <strong id="reportTime">--:--</strong>
+            </div>
+            <button class="button secondary" id="exportReport">导出晨报</button>
+            <button class="button primary" id="runRadar">重新排名现有数据</button>
+          </div>
+        </header>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section class="view active" data-view-panel="daily">
+          <div class="truth-banner">
+            <div>
+                  <span>V0.4 数据状态</span>
+              <strong id="dataStatusTitle">正在检查采集状态</strong>
+            </div>
+            <p id="dataStatusDescription">正在读取抖音、小红书和快手的最近采集记录。</p>
+            <button data-jump="profile">修改个人档案 →</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card accent-card">
+              <span>有依据推荐</span>
+              <strong id="metricRecent">0</strong>
+              <small>通过首页数据门槛</small>
+            </article>
+            <article class="metric-card">
+              <span>今日可推荐</span>
+              <strong id="metricToday">0</strong>
+              <small id="metricTodayWindow">近48小时通过门槛</small>
+            </article>
+            <article class="metric-card">
+              <span>低粉爆款</span>
+              <strong id="metricViral">0</strong>
+              <small>相对粉丝异常增长</small>
+            </article>
+            <article class="metric-card">
+              <span>高适配线索</span>
+              <strong id="metricFit">0</strong>
+              <small>适配分 ≥ 75</small>
+            </article>
+            <article class="metric-card">
+              <span>本轮扫描</span>
+              <strong id="metricScanned">0</strong>
+              <small>四平台可见候选</small>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">UP TO 6 / VERIFIED DATA</span>
+              <h2 id="homeBoardTitle">近期有数据依据的推荐</h2>
+              <p id="homeBoardDescription">最多六条；宁可少展示，也不拿“待补数据”凑推荐。</p>
+            </div>
+            <div class="segmented" id="homeWindowTabs">
+              <button class="active" data-window="recent">近期推荐</button>
+              <button data-window="today">今日新信号</button>
+            </div>
+          </div>
+          <div id="shootNowGrid" class="shoot-grid loading-box">正在生成今日排序…</div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">TREND SIGNAL</span>
+                  <h3>近7天选题信号</h3>
+                </div>
+                <span class="quiet">按候选聚类</span>
+              </div>
+              <div id="trendList" class="trend-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">NEW ACCOUNTS</span>
+                  <h3>疑似新起号</h3>
+                </div>
+                <button class="text-button" data-jump="pool" data-filter="new">查看全部</button>
+              </div>
+              <div id="newAccountList" class="compact-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="profile">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">CREATOR PROFILE</span>
+              <h2>个人档案决定雷达找谁、找什么、哪些内容你模仿得来</h2>
+              <p>这不是一次性问卷。你可以随时修改；保存后会立即按新档案重排内容和账号。</p>
+            </div>
+            <button class="button primary" id="saveProfile">保存并AI重匹配现有线索</button>
+          </div>
+
+          <div class="profile-layout">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">YOUR ACCOUNT</span>
+                  <h3>你的账号与生意</h3>
+                </div>
+                <span class="status-tag core">可随时修改</span>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>账号名称</span>
+                  <input id="configAccountName" placeholder="例如：认真的小哒人" />
+                </label>
+                <label>
+                  <span>账号定位</span>
+                  <input id="configPositioning" placeholder="你想让谁因为什么关注你" />
+                </label>
+                <label class="wide">
+                  <span>当前简介</span>
+                  <textarea id="configBio" rows="3" placeholder="粘贴抖音、小红书或其他平台简介"></textarea>
+                </label>
+                <label class="wide">
+                  <span>自己的账号主页链接</span>
+                  <textarea id="configAccountUrls" rows="3" placeholder="每行一个自己的账号主页链接"></textarea>
+                </label>
+                <label class="wide">
+                  <span>内容赛道 *</span>
+                  <input id="configNiche" />
+                </label>
+                <label class="wide">
+                  <span>目标客户 *</span>
+                  <textarea id="configCustomer" rows="4"></textarea>
+                </label>
+                <label class="wide">
+                  <span>最终产品 / 服务</span>
+                  <textarea id="configOffer" rows="4"></textarea>
+                </label>
+              </div>
+              <div class="own-account-preview">
+                <div class="panel-heading compact-heading">
+                  <div>
+                    <span class="section-kicker">LIVE PROFILE PREVIEW</span>
+                    <h3>你的主页资料</h3>
+                  </div>
+                  <span class="counter">保存后持续同步</span>
+                </div>
+                <div id="ownAccountPreview" class="own-account-list">
+                  <div class="empty-list">填写自己的主页链接后，这里会显示账号信息。</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">CREATION ABILITY</span>
+                  <h3>你真正能稳定做出来的内容</h3>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="wide">
+                  <span>媒介形式</span>
+                  <div class="choice-grid" id="mediaTypeChoices">
+                    <label><input type="checkbox" value="short-video" />短视频</label>
+                    <label><input type="checkbox" value="image-text" />图文</label>
+                    <label><input type="checkbox" value="long-video" />长视频</label>
+                  </div>
+                </label>
+                <label class="wide">
+                  <span>具体表达方式</span>
+                  <input id="configFormat" placeholder="例如：真人口播、屏幕录制、产品演示" />
+                </label>
+                <label class="wide">
+                  <span>你的能力与可展示证据</span>
+                  <textarea id="configStrengths" rows="3" placeholder="例如：能快速开发AI原型、能现场演示产品"></textarea>
+                </label>
+                <label class="wide">
+                  <span>内容最终把用户带到哪里</span>
+                  <textarea id="configConversionPath" rows="3" placeholder="例如：私信 → 微信 → 诊断 → 购买产品"></textarea>
+                </label>
+                <label class="wide">
+                  <span>我已经在关注的对标博主（可选）</span>
+                  <textarea id="configReferenceAccounts" rows="6" placeholder="每行一个博主名或主页链接；这些是你希望雷达重点参考的人"></textarea>
+                </label>
+              </div>
+              <div class="notice">
+                <strong>保存后如何生效</strong>
+                <p>档案会长期保存在本机。推荐页、内容形式过滤、AI适配评分、对标博主发现和每日自动检索都会读取最新版本。</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="pool">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">SIGNAL POOL</span>
+              <h2>所有线索，按“值不值得你拍”排序</h2>
+              <p>不同平台公开字段不同，缺失数据不会被当成 0；每张卡都显示来源和字段完整度。</p>
+            </div>
+            <div class="segmented" id="poolFilters">
+              <button class="active" data-filter="matched">当前匹配</button>
+              <button data-filter="all">历史全部</button>
+              <button data-filter="shoot">今天拍</button>
+              <button data-filter="viral">低粉爆款</button>
+              <button data-filter="new">疑似新号</button>
+              <button data-filter="douyin">抖音</button>
+              <button data-filter="xiaohongshu">小红书</button>
+              <button data-filter="kuaishou">快手</button>
+              <button data-filter="bilibili">B站</button>
+            </div>
+          </div>
+          <div class="pool-toolbar">
+            <label>
+              <span>搜索线索</span>
+              <input id="poolSearch" placeholder="账号、标题、标签" />
+            </label>
+            <label>
+              <span>最低适配分</span>
+              <select id="minScore">
+                <option value="0">不限</option>
+                <option value="60">60</option>
+                <option value="70">70</option>
+                <option value="80">80</option>
+              </select>
+            </label>
+            <label>
+              <span>发布时间</span>
+              <select id="poolTimeWindow">
+                <option value="all">全部时间</option>
+                <option value="today">近48小时</option>
+                <option value="recent" selected>近180天</option>
+              </select>
+            </label>
+            <label>
+              <span>内容形式</span>
+              <select id="poolMediaType">
+                <option value="all">全部形式</option>
+                <option value="short-video">短视频</option>
+                <option value="image-text">图文</option>
+                <option value="long-video">长视频</option>
+                <option value="unknown">待核验</option>
+              </select>
+            </label>
+            <button class="button secondary" id="openImport">＋ 导入候选</button>
+            <button class="button secondary" id="openBrowserSearchFromPool">抖音站内搜索</button>
+          </div>
+          <div id="poolGrid" class="pool-grid"></div>
+        </section>
+
+        <section class="view" data-view-panel="accounts">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">BENCHMARK CREATORS</span>
+              <h2>先发现值得盯的博主，再看他每天发了什么</h2>
+              <p>博主池由内容线索自动反推；加入监控后，每日任务会优先巡检其主页新增作品。</p>
+            </div>
+          </div>
+          <div class="account-summary">
+            <article class="metric-card"><span>发现博主</span><strong id="accountDiscovered">0</strong><small>由真实内容反推</small></article>
+            <article class="metric-card"><span>固定监控</span><strong id="accountWatched">0</strong><small>每日优先巡检</small></article>
+            <article class="metric-card"><span>24h有更新</span><strong id="accountUpdated">0</strong><small>今天发布过内容</small></article>
+            <article class="metric-card"><span>主页可访问</span><strong id="accountReady">0</strong><small>具备直接监控链接</small></article>
+          </div>
+          <div class="pool-toolbar account-toolbar">
+            <label>
+              <span>搜索对标博主</span>
+              <input id="accountSearch" placeholder="账号名、平台、近期作品" />
+            </label>
+            <label>
+              <span>博主范围</span>
+              <select id="accountFilter">
+                <option value="all">全部博主</option>
+                <option value="watched">只看已监控</option>
+                <option value="updated">24h有更新</option>
+                <option value="ready">主页可监控</option>
+              </select>
+            </label>
+          </div>
+          <div id="accountGrid" class="account-grid">
+            <div class="empty-list">正在聚合对标博主…</div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="rewrite">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">ORIGINAL ADAPTATION</span>
+              <h2>借结构，不洗稿；把流量机制改成你的生意</h2>
+              <p>左边是已选对标，右边生成原创口播。AI会明确哪些事实必须由你确认。</p>
+            </div>
+          </div>
+          <div class="rewrite-layout">
+            <article class="panel source-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">SOURCE</span>
+                  <h3>已选候选</h3>
+                </div>
+                <button class="text-button" data-jump="pool">重新选择</button>
+              </div>
+              <div id="selectedSource" class="empty-state">
+                从“今日简报”或“内容线索池”选择一条内容。
+              </div>
+            </article>
+
+            <article class="panel rewrite-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">YOUR BUSINESS</span>
+                  <h3>原创改写条件</h3>
+                </div>
+                <span class="quiet" data-model-label>读取模型配置中</span>
+              </div>
+              <div class="form-grid">
+                <label class="wide">
+                  <span>你卖什么 *</span>
+                  <textarea id="rewriteOffer" rows="3"></textarea>
+                </label>
+                <label class="wide">
+                  <span>你要吸引谁 *</span>
+                  <textarea id="rewriteCustomer" rows="3"></textarea>
+                </label>
+                <label>
+                  <span>目标时长</span>
+                  <select id="rewriteDuration">
+                    <option value="60">60秒</option>
+                    <option value="90" selected>90秒</option>
+                    <option value="120">120秒</option>
+                  </select>
+                </label>
+                <label>
+                  <span>内容目标</span>
+                  <select id="rewriteGoal">
+                    <option value="获得精准关注">获得精准关注</option>
+                    <option value="建立产品信任" selected>建立产品信任</option>
+                    <option value="获得私信咨询">获得私信咨询</option>
+                  </select>
+                </label>
+              </div>
+              <button class="button primary full" id="generateRewrite">生成原创口播方案</button>
+            </article>
+          </div>
+          <div id="rewriteResult" class="rewrite-result empty-state">
+            生成后会得到：机制拆解、三个原创开头、完整口播、封面、CTA、拍摄清单和相似性保护。
+          </div>
+        </section>
+
+        <section class="view studio-view" data-view-panel="studio">
+          <div class="studio-hero">
+            <div>
+              <span class="section-kicker">AI TALKING VIDEO PIPELINE</span>
+              <h2>从对标灵感到可发布素材，一条流水线完成</h2>
+              <p>可从雷达带入选题，也可手动填写文案。配音和数字人功能依赖相应的服务授权。</p>
+            </div>
+            <button class="button secondary" id="studioUseRadar">带入雷达已选内容</button>
+          </div>
+
+          <div class="studio-progress" aria-label="口播生产步骤">
+            <span class="active"><i>1</i>文案</span><b></b>
+            <span><i>2</i>配音</span><b></b>
+            <span><i>3</i>数字人</span><b></b>
+            <span><i>4</i>字幕与封面</span>
+          </div>
+
+          <div class="studio-grid">
+            <article class="studio-card studio-script-card">
+              <div class="studio-card-head">
+                <span>01</span>
+                <div><strong>文案生成</strong><small data-model-label>读取模型配置中</small></div>
+              </div>
+              <label>
+                <span>抖音公开视频链接（可选）</span>
+                <div class="studio-inline">
+                  <input id="studioSourceUrl" placeholder="粘贴抖音“复制链接”得到的网址或整段分享内容" />
+                  <button class="button secondary" id="studioExtractSource">采集并转写</button>
+                </div>
+                <small>无需 API Key：自动识别抖音短链接；支持公开、可播放、30分钟以内的视频，本机分段识别人声；等长改写仍限10分钟。</small>
+              </label>
+              <label>
+                <span>原文、转写或核心选题 *</span>
+                <textarea id="studioSourceText" rows="8" placeholder="采集后会自动显示完整语音文案，你也可以在这里直接编辑。系统只借结构，不做洗稿。"></textarea>
+              </label>
+              <label class="studio-rewrite-field">
+                <span>改写后的完整文案</span>
+                <textarea id="studioRewrittenText" rows="10" placeholder="可直接填写口播文案，也可以生成后在这里编辑、试听和导出。"></textarea>
+                <small>后续音色配音、字幕和素材包都会使用这个框里的最新版文案。</small>
+              </label>
+              <div class="studio-two">
+                <label>
+                  <span>目标时长</span>
+                  <select id="studioDuration">
+                    <option value="source" disabled>跟随原视频（采集后可选）</option>
+                    <option value="30">30秒</option>
+                    <option value="60" selected>60秒</option>
+                    <option value="90">90秒</option>
+                    <option value="120">120秒</option>
+                  </select>
+                </label>
+                <label>
+                  <span>内容目标</span>
+                  <select id="studioGoal">
+                    <option>获得精准关注</option>
+                    <option selected>获得私信咨询</option>
+                    <option>建立产品信任</option>
+                    <option>讲清产品价值</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                <span>表达风格</span>
+                <select id="studioTone">
+                  <option>专业、自然、有判断</option>
+                  <option>犀利、节奏快、强冲突</option>
+                  <option>温和、真诚、故事感</option>
+                  <option>干货密集、步骤清楚</option>
+                </select>
+              </label>
+              <button class="button primary full" id="studioGenerateScript">生成改写文案</button>
+              <div id="studioScriptStatus" class="studio-status">等待原始素材</div>
+            </article>
+
+            <article class="studio-card">
+              <div class="studio-card-head">
+                <span>02</span>
+                <div><strong>音频生成</strong><small id="studioSpeechBadge">浏览器试听免 Key</small></div>
+              </div>
+              <label>
+                <span>本机试听音色</span>
+                <select id="studioVoice"><option value="">正在读取本机音色…</option></select>
+              </label>
+              <label>
+                <span>语速 <b id="studioRateValue">1.0×</b></span>
+                <input id="studioRate" type="range" min="0.7" max="1.3" step="0.1" value="1" />
+              </label>
+              <div class="studio-two">
+                <button type="button" class="button secondary" id="studioPreviewVoice">本机试听</button>
+                <button type="button" class="button secondary" id="studioStopVoice">停止试听</button>
+              </div>
+              <div class="studio-audio-stage">
+                <span class="studio-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <strong id="studioAudioTitle">尚未生成文案</strong>
+                <small id="studioCloneStatus">建议在安静环境连续录制 15—30 秒</small>
+              </div>
+              <label class="studio-consent">
+                <input id="studioVoiceConsent" type="checkbox" />
+                <span>我确认录制的是本人声音，或已获得声音权利人的明确授权，并仅用于合法内容制作。</span>
+              </label>
+              <button class="button secondary full" id="studioRecordVoice">开始现场录音</button>
+              <div class="studio-audio-preview-card" id="studioVoiceSampleCard" hidden>
+                <strong>本人录音样本</strong>
+                <small>仅用于克隆音色，不会直接用于数字人视频</small>
+                <audio id="studioVoiceSamplePreview" controls></audio>
+              </div>
+              <button class="button primary full" id="studioGenerateCloudVoice">用我的音色生成可试听配音</button>
+              <div class="studio-audio-preview-card" id="studioCloneAudioCard" hidden>
+                <div class="studio-preview-head">
+                  <strong>我的克隆音色配音</strong>
+                  <a id="studioAudioDownload" download="豆包克隆配音.mp3" hidden>下载音频</a>
+                </div>
+                <small>请完整试听，确认满意后再进入数字人合成</small>
+                <audio id="studioAudioPreview" controls></audio>
+              </div>
+              <p class="field-note">现场录音停止后会提交豆包声音复刻 2.0。克隆完成后，再点击“用我的音色生成可试听配音”。</p>
+            </article>
+
+            <article class="studio-card">
+              <div class="studio-card-head">
+                <span>03</span>
+                <div><strong>数字人生成</strong><small id="studioAvatarBadge">等待服务接入</small></div>
+              </div>
+              <fieldset class="studio-audio-source">
+                <legend>选择视频使用的配音</legend>
+                <label>
+                  <input type="radio" name="studioAvatarAudioSource" value="clone" checked />
+                  <span>
+                    <strong>我的克隆音色配音</strong>
+                    <small id="studioCloneAudioChoiceStatus">请先在上一步生成并试听</small>
+                  </span>
+                </label>
+                <label>
+                  <input type="radio" name="studioAvatarAudioSource" value="other" />
+                  <span>
+                    <strong>其他音色配音</strong>
+                    <small id="studioOtherAudioChoiceStatus">可选中文系统音色，或上传已授权配音</small>
+                  </span>
+                </label>
+              </fieldset>
+              <div id="studioOtherAudioPanel" class="studio-other-audio-panel" hidden>
+                <label>
+                  <span>选择其他中文音色</span>
+                  <select id="studioOtherVoice">
+                    <option value="Tingting">婷婷 · 普通话女声</option>
+                    <option value="Meijia">美佳 · 台湾女声</option>
+                    <option value="Sinji">善怡 · 粤语女声</option>
+                  </select>
+                </label>
+                <button class="button secondary full" id="studioGenerateOtherVoice">生成其他音色配音</button>
+                <label class="studio-upload">
+                  <span>或者上传其他已授权的完整配音</span>
+                  <input id="studioOtherAudioFile" type="file" accept="audio/*" />
+                  <em>选择音频文件</em>
+                </label>
+                <audio id="studioOtherAudioPreview" controls hidden></audio>
+              </div>
+              <label class="studio-upload studio-portrait-upload">
+                <span>参考口播视频</span>
+                <input id="studioPortraitFile" type="file" accept="video/*" capture="user" />
+                <em>上传或现场录制单人口播视频</em>
+              </label>
+              <div class="studio-avatar-stage" id="studioAvatarStage">
+                <div class="studio-avatar-placeholder">
+                  <span>人像</span>
+                  <strong>等待上传</strong>
+                </div>
+                <video id="studioAvatarVideo" controls playsinline></video>
+                <div class="studio-avatar-caption" id="studioAvatarCaption">生成文案后可进入数字人制作</div>
+              </div>
+              <div class="studio-render-note">
+                <strong>Lite 快速合成</strong>
+                <span>视频短于配音时会自动往返循环，不需要拍满成片时长；建议录制 15—30 秒自然、稳定、无明显切点的正面口播视频。</span>
+              </div>
+              <label class="studio-consent">
+                <input id="studioAvatarConsent" type="checkbox" />
+                <span>我确认视频人物与所选声音均为本人或已获得明确授权</span>
+              </label>
+              <button class="button primary full" id="studioGenerateAvatar">生成数字人口播</button>
+              <div id="studioAvatarStatus" class="studio-status">需开通火山引擎“视频改口型”服务</div>
+              <div class="studio-video-result" id="studioAvatarResultCard" hidden>
+                <div class="studio-preview-head">
+                  <strong>生成视频预览</strong>
+                  <a id="studioAvatarDownload" target="_blank" rel="noopener" download>下载视频</a>
+                </div>
+                <video id="studioAvatarResultVideo" controls playsinline></video>
+              </div>
+            </article>
+
+            <article class="studio-card">
+              <div class="studio-card-head">
+                <span>04</span>
+                <div><strong>字幕、封面与导出</strong><small>本地可直接生成</small></div>
+              </div>
+              <div class="studio-two">
+                <label>
+                  <span>建议字幕字号（素材包）</span>
+                  <select id="studioSubtitleSize">
+                    <option>大号</option>
+                    <option selected>中号</option>
+                    <option>小号</option>
+                  </select>
+                </label>
+                <label>
+                  <span>强调色</span>
+                  <input id="studioAccentColor" type="color" value="#ff6b35" />
+                </label>
+              </div>
+              <label>
+                <span>封面标题</span>
+                <textarea id="studioCoverText" rows="3" placeholder="生成文案后自动填入"></textarea>
+              </label>
+              <div class="studio-cover-preview" id="studioCoverPreview">
+                <small>AI获客口播</small>
+                <strong>你的封面标题</strong>
+                <span>来自每日对标雷达</span>
+              </div>
+              <button class="button secondary full" id="studioDownloadSrt">下载 SRT 字幕</button>
+              <button class="button secondary full" id="studioDownloadCover">下载封面 PNG</button>
+              <button class="button primary full" id="studioDownloadPackage">下载口播素材包</button>
+              <p class="field-note">SRT 按文案长度估算时间，不含字号。素材包会记录建议字号、封面文案和口播内容，生成的镜头建议与事实核验清单也会一并导出。</p>
+            </article>
+          </div>
+
+          <article class="studio-api-panel">
+            <div>
+              <span class="section-kicker">SERVICE READINESS</span>
+              <h3>服务接入状态</h3>
+              <p>密钥只放服务端，不会写进网页。可在「模型用量」查看当前空间的配置。</p>
+            </div>
+            <div id="studioCapabilityGrid" class="studio-capability-grid">
+              <span>正在检查服务…</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" data-view-panel="monitor">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">MONITORING CONTROL</span>
+              <h2>定义雷达每天看什么，而不是漫无目的地刷平台</h2>
+              <p>首版建议每个赛道 30–50 个关键词、100–300 个固定账号，先跑准再扩量。</p>
+            </div>
+            <button class="button primary" id="saveConfig">保存监控配置</button>
+          </div>
+
+          <div class="monitor-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">PLATFORMS</span>
+                  <h3>平台连接策略</h3>
+                </div>
+                <div class="ops-actions">
+                  <button class="button secondary" id="openBrowserSearch">浏览器搜索</button>
+                  <button class="button secondary" id="scanDouyin">官方接口扫描</button>
+                </div>
+              </div>
+              <p class="field-note" id="douyinScanStatus" role="status" aria-live="polite">正在检查抖音搜索配置…</p>
+              <div class="platform-list">
+                <label class="platform-row">
+                  <input type="checkbox" id="platformDouyin" />
+                  <span class="platform-icon douyin">抖</span>
+                  <span><strong>抖音</strong><small id="douyinStatusText">检查连接状态…</small></span>
+                  <b class="status-tag core">核心</b>
+                </label>
+                <label class="platform-row">
+                  <input type="checkbox" id="platformXhs" />
+                  <span class="platform-icon xhs">红</span>
+                  <span><strong>小红书</strong><small id="xiaohongshuStatusText">检查连接状态…</small></span>
+                  <b class="status-tag core">核心</b>
+                </label>
+                <label class="platform-row">
+                  <input type="checkbox" id="platformKuaishou" />
+                  <span class="platform-icon ks">快</span>
+                  <span><strong>快手</strong><small id="kuaishouStatusText">检查连接状态…</small></span>
+                  <b class="status-tag experiment">实验</b>
+                </label>
+                <label class="platform-row">
+                  <input type="checkbox" id="platformBilibili" />
+                  <span class="platform-icon bili">B</span>
+                  <span><strong>B站</strong><small id="bilibiliStatusText">检查连接状态…</small></span>
+                  <b class="status-tag core">信号源</b>
+                </label>
+              </div>
+              <div class="notice">
+                <strong>平台在雷达里的角色不同</strong>
+                <p>抖音、小红书用于短内容对标；快手仍是实验源；B站公开搜索字段稳定，更适合发现近期选题、长内容结构和潜在专业UP主。</p>
+              </div>
+              <div class="schedule-box">
+                <strong>本空间的定时任务</strong>
+                <p id="planSummary"></p>
+                <button class="button secondary" data-space-tab="schedule">设置采集、晨报和看板刷新</button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">KEYWORDS</span>
+                  <h3>今日检索词</h3>
+                </div>
+                <span class="counter" id="todayKeywordCount">0 / 50</span>
+              </div>
+              <textarea id="configTodayKeywords" rows="10" placeholder="每行一个关键词"></textarea>
+              <div class="inline-settings">
+                <label><span>今日窗口</span><input id="configTodayHours" type="number" min="6" max="168" /></label>
+              </div>
+              <p class="field-note">用于发现刚发布、正在起量的新信号，默认近48小时并按最新排序。</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">RECENT KEYWORDS</span>
+                  <h3>近期几个月检索词</h3>
+                </div>
+                <span class="counter" id="recentKeywordCount">0 / 50</span>
+              </div>
+              <textarea id="configRecentKeywords" rows="10" placeholder="每行一个关键词"></textarea>
+              <div class="inline-settings">
+                <label><span>近期窗口（天）</span><input id="configRecentDays" type="number" min="30" max="365" /></label>
+              </div>
+              <p class="field-note">用于寻找已被市场验证的内容和博主，默认近180天，兼顾热度和账号适配。</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">WATCHLIST</span>
+                  <h3>固定每日监控博主</h3>
+                </div>
+                <span class="counter" id="accountCount">0</span>
+              </div>
+              <textarea id="configAccounts" rows="10" placeholder="每行一个需要每天巡检主页的博主名或主页链接"></textarea>
+              <p class="field-note">个人档案里的“已关注对标博主”用于匹配；这里是更高优先级的每日主页巡检清单。</p>
+            </article>
+
+            <article class="panel wide-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">DATA BOUNDARIES</span>
+                  <h3>各平台竞品数据能拿到什么</h3>
+                </div>
+                <span class="counter">公开字段，不承诺全量</span>
+              </div>
+              <div class="data-boundary-grid">
+                <div><strong>抖音</strong><span>官方搜索返回作品、可用的互动数据和口播文本</span><b>粉丝与互动仅记录接口实际提供的字段</b></div>
+                <div><strong>小红书</strong><span>两段式：主页补粉丝与笔记点赞，详情补评论与收藏</span><b>竞品阅读/播放不公开</b></div>
+                <div><strong>快手</strong><span>可补：粉丝、点赞、评论，部分分享</span><b>竞品播放通常不公开</b></div>
+                <div><strong>B站</strong><span>可补：粉丝、播放、点赞、弹幕、收藏、投币、分享</span><b>四个平台中最完整</b></div>
+              </div>
+            </article>
+
+            <article class="panel wide-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">COLLECTOR LOG</span>
+                  <h3>真实采集记录</h3>
+                </div>
+                <span class="counter" id="collectorLastRun">尚未运行</span>
+              </div>
+              <div id="collectorRunList" class="run-list">
+                <div class="empty-list">等待第一次平台实采。</div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="loop">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">FEEDBACK LOOP</span>
+              <h2>雷达不是终点，发布结果要反向训练“什么适合你”</h2>
+              <p>当前保留旧版数据诊断能力；下一版会把每条发布结果自动回写到适配权重。</p>
+            </div>
+            <button class="button primary" id="reviewData">诊断这条视频</button>
+          </div>
+          <article class="panel">
+            <div class="metrics-grid">
+              <label><span>播放量 *</span><input id="views" type="number" min="0" placeholder="例如 238" /></label>
+              <label><span>3秒 / 5秒留存</span><input id="earlyRetention" placeholder="例如 46%" /></label>
+              <label><span>完播率</span><input id="completion" placeholder="例如 8.6%" /></label>
+              <label><span>点赞</span><input id="likes" type="number" min="0" /></label>
+              <label><span>收藏</span><input id="saves" type="number" min="0" /></label>
+              <label><span>评论</span><input id="comments" type="number" min="0" /></label>
+              <label><span>主页访问</span><input id="profileVisits" type="number" min="0" /></label>
+              <label><span>私信 / 加好友</span><input id="leads" type="number" min="0" /></label>
+              <label><span>咨询 / 成交</span><input id="sales" placeholder="例如 2咨询 / 0成交" /></label>
+            </div>
+            <label class="wide-input">
+              <span>标题、开头或你的观察</span>
+              <textarea id="reviewContext" rows="5" placeholder="例如：前20秒都在讲焦虑，产品演示到最后才出现"></textarea>
+            </label>
+          </article>
+          <div id="reviewResult" class="rewrite-result empty-state">
+            系统会先判断漏斗死在开头、完播、主页、私信还是产品匹配，不会把一切归因于“限流”。
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="videoDiagnosis">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">VIDEO DIAGNOSIS</span>
+              <h2>先看这条视频要完成什么，再诊断制作哪里错了</h2>
+              <p>适合交付前看片、客户视频复盘、自己重拍前找问题。目标越清楚，诊断越锋利。</p>
+            </div>
+            <div class="action-row">
+              <button class="button secondary" id="resetVideoDiagnosis">清空本次诊断</button>
+              <button class="button primary" id="generateVideoDiagnosis">生成视频诊断</button>
+            </div>
+          </div>
+
+          <div class="video-diagnosis-layout">
+            <article class="panel video-upload-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">VIDEO</span>
+                  <h3>视频与基础信息</h3>
+                </div>
+                <span class="status-tag core" id="videoFileStatus">待上传</span>
+              </div>
+              <label class="upload-drop">
+                <input id="videoFile" type="file" accept="video/*" />
+                <strong>选择本地视频</strong>
+                <span>系统会上传到本地服务临时解析，自动抽音频和关键帧；诊断完成后临时文件会清理。</span>
+              </label>
+              <div class="input-note danger-note">
+                为了避免串上下文，诊断只使用本页本次上传的视频和填写的目的；标题、目标用户、数据等都是可选增强项。
+              </div>
+              <video id="videoPreview" class="video-preview" controls playsinline></video>
+              <div id="videoMetaGrid" class="video-meta-grid">
+                <div><span>时长</span><strong>待读取</strong></div>
+                <div><span>比例</span><strong>待读取</strong></div>
+                <div><span>分辨率</span><strong>待读取</strong></div>
+                <div><span>大小</span><strong>待读取</strong></div>
+              </div>
+              <div id="videoFrameGrid" class="frame-grid">
+                <div class="empty-list">上传视频后会生成关键帧预览，方便你补充画面观察。</div>
+              </div>
+            </article>
+
+            <div class="video-diagnosis-main">
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="section-kicker">GOAL</span>
+                    <h3>这条视频的目的</h3>
+                  </div>
+                  <span class="counter">可选也可手写</span>
+                </div>
+                <div class="purpose-grid" id="videoPurposeChoices">
+                  <button class="active" data-purpose="破播放：让更多陌生人停下来，看完前半段">破播放</button>
+                  <button data-purpose="建立信任：让目标用户相信我懂他的问题">建信任</button>
+                  <button data-purpose="引导私信：让目标用户愿意发关键词或来咨询">引导私信</button>
+                  <button data-purpose="成交转化：解释产品价值，降低下单顾虑">成交转化</button>
+                  <button data-purpose="测试方向：验证这个选题是否吸引对的人">测试方向</button>
+                  <button data-purpose="优化主页承接：让看完视频的人进入主页后愿意继续了解">主页承接</button>
+                </div>
+                <label class="wide-input">
+                  <span>自定义目的</span>
+                  <textarea id="videoPurposeCustom" rows="2" placeholder="例如：这条视频想让老板觉得AI获客不是玄学，并私信我做一次诊断"></textarea>
+                </label>
+              </article>
+
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="section-kicker">BUSINESS CONTEXT</span>
+                    <h3>用户、产品与承接（可选增强）</h3>
+                  </div>
+                  <button class="text-button" id="prefillVideoContext">读取当前档案</button>
+                </div>
+                <div class="form-grid">
+                  <label class="wide">
+                    <span>目标用户</span>
+                    <textarea id="videoCustomer" rows="2" placeholder="可选：这条视频要吸引谁"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>产品 / 服务</span>
+                    <textarea id="videoOffer" rows="2" placeholder="可选：最后希望对方了解或购买什么"></textarea>
+                  </label>
+                  <label>
+                    <span>发布平台</span>
+                    <select id="videoPlatform">
+                      <option value="douyin">抖音</option>
+                      <option value="xiaohongshu">小红书</option>
+                      <option value="kuaishou">快手</option>
+                      <option value="bilibili">B站</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>内容形式</span>
+                    <input id="videoFormat" placeholder="真人口播 / Vlog / 屏录 / 图文转视频" />
+                  </label>
+                  <label class="wide">
+                    <span>结尾CTA</span>
+                    <input id="videoCta" placeholder="例如：私信“诊断”，发我一条旧稿" />
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="section-kicker">CONTENT INPUT</span>
+                    <h3>文案、开头与画面观察（可选增强）</h3>
+                  </div>
+                  <span class="counter">越具体越准</span>
+                </div>
+                <div class="form-grid">
+                  <label class="wide">
+                    <span>标题 / 封面</span>
+                    <input id="videoTitle" placeholder="视频标题或封面大字" />
+                  </label>
+                  <label class="wide">
+                    <span>前3秒开头</span>
+                    <textarea id="videoHook" rows="2" placeholder="直接粘贴视频开头第一句话，或描述前3秒画面"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>完整转写 / 口播稿</span>
+                    <textarea id="videoTranscript" rows="7" placeholder="能粘转写最好；没有就写大概讲了什么"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>关键画面观察</span>
+                    <textarea id="videoFrameNotes" rows="4" placeholder="例如：一直坐着口播，背景像校园；前10秒没出现产品；结尾没有展示私信入口"></textarea>
+                  </label>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <span class="section-kicker">DATA</span>
+                    <h3>可选数据表现</h3>
+                  </div>
+                  <span class="counter">缺失也能诊断制作</span>
+                </div>
+                <div class="metrics-grid video-metrics-grid">
+                  <label><span>播放</span><input id="videoViews" type="number" min="0" /></label>
+                  <label><span>完播率</span><input id="videoCompletion" placeholder="例如 8.6%" /></label>
+                  <label><span>平均观看</span><input id="videoAvgWatch" placeholder="例如 6.3秒" /></label>
+                  <label><span>点赞</span><input id="videoLikes" type="number" min="0" /></label>
+                  <label><span>评论</span><input id="videoComments" type="number" min="0" /></label>
+                  <label><span>收藏</span><input id="videoSaves" type="number" min="0" /></label>
+                  <label><span>主页访问</span><input id="videoProfileVisits" type="number" min="0" /></label>
+                  <label><span>私信 / 加友</span><input id="videoLeads" type="number" min="0" /></label>
+                  <label><span>发布时间</span><input id="videoPublishedAt" type="datetime-local" /></label>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div id="videoDiagnosisResult" class="video-diagnosis-result empty-state">
+            上传视频并填写目的后，系统会按目标匹配、前三秒、结构、画面声音、信任证据、CTA和数据漏斗做诊断。
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="delivery">
+          <div class="section-heading page-heading">
+            <div>
+              <span class="section-kicker">CLIENT DELIVERY</span>
+              <h2>把雷达结论做成客户愿意付钱的标准交付</h2>
+              <p>生成交付包含业务诊断、对标案例、7 天选题、3 条口播初稿与行动清单。</p>
+              <p>首次打开客户空间会复制这份客户资料，单独建立雷达。后续编辑请在客户空间内进行，原空间的线索和观察名单会保留。</p>
+            </div>
+            <div class="delivery-heading-actions">
+              <button class="button secondary" id="newDeliveryProject">＋ 新客户</button>
+              <button class="button secondary" id="saveDeliveryProject">保存客户</button>
+              <button class="button secondary" id="syncDeliveryRadar">打开客户空间</button>
+              <button class="button primary" id="generateDelivery">生成整套交付</button>
+            </div>
+          </div>
+
+          <div class="delivery-workspace">
+            <aside class="delivery-projects panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="section-kicker">PROJECTS</span>
+                  <h3>客户项目</h3>
+                </div>
+                <span class="counter" id="deliveryProjectCount">0 个</span>
+              </div>
+              <div id="deliveryProjectList" class="delivery-project-list">
+                <div class="empty-list">还没有客户项目。</div>
+              </div>
+            </aside>
+
+            <div class="delivery-main">
+              <article class="panel delivery-intake">
+                <div class="panel-heading">
+                  <div>
+                    <span class="section-kicker">INTAKE</span>
+                    <h3>客户档案与本次目标</h3>
+                  </div>
+                  <span class="status-tag core" id="deliveryStatus">待保存</span>
+                </div>
+                <div class="form-grid">
+                  <label>
+                    <span>客户 / 项目名称 *</span>
+                    <input id="deliveryName" placeholder="例如：张老师个人IP启动方案" />
+                  </label>
+                  <label>
+                    <span>账号主页链接</span>
+                    <input id="deliveryAccountUrl" placeholder="抖音或小红书主页链接" />
+                  </label>
+                  <label class="wide">
+                    <span>赛道与账号定位 *</span>
+                    <input id="deliveryNiche" placeholder="他是谁，希望因为什么被关注" />
+                  </label>
+                  <label class="wide">
+                    <span>目标付费用户 *</span>
+                    <textarea id="deliveryCustomer" rows="3" placeholder="谁有强需求、愿意为什么结果付钱"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>当前产品 / 服务 *</span>
+                    <textarea id="deliveryOffer" rows="3" placeholder="卖什么、交付什么、价格未知也可以"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>优势、经历与可展示证据</span>
+                    <textarea id="deliveryProof" rows="3" placeholder="只能填写真实可验证的经历、案例或作品"></textarea>
+                  </label>
+                  <label>
+                    <span>内容形式</span>
+                    <input id="deliveryFormat" placeholder="真人口播、案例拆解、产品演示" />
+                  </label>
+                  <label>
+                    <span>成交路径</span>
+                    <input id="deliveryConversion" placeholder="私信 → 微信 → 诊断 → 成交" />
+                  </label>
+                  <label class="wide">
+                    <span>当前最大问题</span>
+                    <textarea id="deliveryProblem" rows="2" placeholder="例如：内容吸引同行，不吸引客户"></textarea>
+                  </label>
+                  <label class="wide">
+                    <span>本次交付目标</span>
+                    <textarea id="deliveryGoal" rows="2" placeholder="例如：明确未来7天拍什么，并拿到3条能直接拍的口播"></textarea>
+                  </label>
+                </div>
+                <div class="delivery-scope">
+                  <strong>本次标准交付边界</strong>
+                  <span>1次基础诊断</span><span>≤5个对标博主</span><span>≤10条内容拆解</span>
+                  <span>7天选题</span><span>3条口播初稿</span><span>1份行动清单</span>
+                </div>
+                <p class="field-note">点击“打开客户空间”后，在新空间的个人档案里确认客户信息，再到监控配置中添加关键词。采集到相关内容后即可生成交付。</p>
+              </article>
+
+              <div class="delivery-report-toolbar">
+                <div>
+                  <strong>客户版交付报告</strong>
+                  <span id="deliveryEvidenceState">尚未生成；生成时读取当前雷达的真实证据。</span>
+                </div>
+                <button class="button secondary" id="printDelivery" disabled>打印 / 保存PDF</button>
+              </div>
+              <article id="deliveryReport" class="delivery-report empty-state">
+                保存客户后点击“生成整套交付”。报告会把事实、分析和待核验项分开，方便你讲解和后续复用。
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="view" data-view-panel="operations" id="douyinOperations"></section>
+      </main>
+    </div>
+
+    <dialog id="candidateDialog">
+      <form method="dialog" class="dialog-card">
+        <div class="panel-heading">
+          <div>
+            <span class="section-kicker">MANUAL IMPORT</span>
+            <h3>导入一条已确认候选</h3>
+          </div>
+          <button class="dialog-close" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <p class="dialog-intro">未知数据可留空。未填发布时间的作品可在“历史全部”中查看。</p>
+        <div class="form-grid">
+          <label>
+            <span>平台</span>
+            <select id="candidatePlatform">
+              <option value="douyin">抖音</option>
+              <option value="xiaohongshu">小红书</option>
+              <option value="kuaishou">快手</option>
+              <option value="bilibili">B站</option>
+            </select>
+          </label>
+          <label>
+            <span>内容形式</span>
+            <select id="candidateMediaType">
+              <option value="short-video">短视频</option>
+              <option value="image-text">图文</option>
+              <option value="long-video">长视频</option>
+              <option value="unknown">待核验</option>
+            </select>
+          </label>
+          <label><span>账号</span><input id="candidateAuthor" /></label>
+          <label class="wide"><span>标题 *</span><input id="candidateTitle" /></label>
+          <label class="wide"><span>链接</span><input id="candidateUrl" /></label>
+          <label><span>粉丝数</span><input id="candidateFollowers" type="number" min="0" /></label>
+          <label><span>作品数</span><input id="candidateWorks" type="number" min="0" /></label>
+          <label><span>发布时间</span><input id="candidatePublishedAt" type="datetime-local" /></label>
+          <label><span>首条可见内容日期</span><input id="candidateFirstVisibleAt" type="date" /></label>
+          <label><span>播放</span><input id="candidateViews" type="number" min="0" /></label>
+          <label><span>点赞</span><input id="candidateLikes" type="number" min="0" /></label>
+          <label><span>评论</span><input id="candidateComments" type="number" min="0" /></label>
+          <label><span>收藏</span><input id="candidateSaves" type="number" min="0" /></label>
+          <label><span>分享</span><input id="candidateShares" type="number" min="0" /></label>
+          <label><span>弹幕（B站）</span><input id="candidateDanmaku" type="number" min="0" /></label>
+          <label class="wide"><span>标签</span><input id="candidateTags" placeholder="内容成交、AI获客、产品演示" /></label>
+          <label class="wide"><span>开头 / 转写</span><textarea id="candidateTranscript" rows="5"></textarea></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel">取消</button>
+          <button class="button primary" type="button" id="saveCandidate">保存并重新排名</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="loadingTemplate">
+      <div class="loading-state"><i></i><span>正在分析…</span></div>
+    </template>
+
+    <dialog id="spaceDialog" aria-labelledby="spaceTitle">
+      <div class="ops-row"><h2 id="spaceTitle">工作空间</h2><button class="button secondary" id="closeSpace">关闭</button></div>
+      <div class="space-tabs">
+        <button data-space-tab="spaces">管理空间</button><button data-space-tab="model">模型用量</button>
+        <button data-space-tab="schedule">定时任务</button><button data-space-tab="history">历史归档</button>
+      </div>
+      <p id="spaceNotice" role="status" hidden></p>
+      <section id="spacePanel"></section>
+    </dialog>
+    <dialog class="workbench-finder" id="featureFinder" aria-labelledby="featureFinderTitle">
+      <form method="dialog" class="ops-row">
+        <h2 id="featureFinderTitle">找功能</h2>
+        <button type="submit" class="ops-button">关闭</button>
+      </form>
+      <label>输入你想做的事<input type="search" id="featureQuery" placeholder="例如 评论、素材、复盘" autocomplete="off"></label>
+      <div id="featureResults" aria-live="polite"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
