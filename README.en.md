@@ -1,6 +1,8 @@
 # Short-Video Lead Workbench
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ai-video-lead-workbench.html)
+
+## How can I score short videos for a daily content shortlist?
 
 Prioritize short-video topics using observable engagement, audience questions and recent account activity. Review the resulting shortlist in a daily report.
 
@@ -21,6 +23,8 @@ node --test tests/radar.test.mjs
 Twelve offline cases cover ranking and time handling. Start with the recent post from a small account. Change its view count and compare the `scoreCandidate` result.
 
 ## Usage notes
+
+12 scoring tests and three speech configuration tests passed. The full service is missing a module.
 
 Restore the module before running `npm start`. The browser extension, model service and media pipeline need separate configuration. Public engagement alone cannot establish sales.
 
