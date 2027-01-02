@@ -49,3 +49,31 @@
   .ops-lead { flex-wrap: wrap; }
   .ops-lead .ops-actions { justify-content: start; }
 }
+
+/* Keep the client intake form and the lead filters usable on narrow screens. */
+@media screen and (max-width: 1020px) {
+  .view .page-heading { flex-wrap: wrap; gap: 14px; }
+  .pool-toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pool-toolbar label:nth-child(n) { width:auto; min-width:0; }
+  .pool-grid, .studio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .delivery-workspace { grid-template-columns:minmax(0,1fr); }
+  .delivery-heading-actions { flex-wrap:wrap; }
+  .delivery-projects { position:static; }
+  .delivery-project-list { max-height:220px; overflow:auto; }
+  .studio-api-panel { display:block; }
+  .studio-capability-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media screen and (max-width: 690px) {
+  .view .page-heading { display:grid; grid-template-columns:minmax(0,1fr); margin-top:16px; }
+  .delivery-heading-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .delivery-heading-actions .button, .pool-toolbar .button, #poolFilters button { font-size:12px; min-height:40px; }
+  .pool-toolbar input, .pool-toolbar select, .delivery-intake :is(input, textarea) { font-size:16px; }
+  .delivery-intake label > span, .pool-toolbar label > span, .view .page-heading p { font-size:13px; }
+  .delivery-intake .form-grid, .pool-grid, .studio-grid { grid-template-columns:minmax(0,1fr); }
+  .delivery-intake label { min-width:0; }
+  #poolFilters { justify-content:flex-start; }
+  .studio-hero { flex-direction:column; align-items:start; gap:12px; }
+  .studio-progress { display:flex; justify-content:space-between; gap:2px; }
+  .studio-progress span { flex-direction:column; }
+  .studio-progress b { display:none; }
+}
