@@ -2401,7 +2401,7 @@ async function restoreStudioAvatarTask() {
 
 async function requestStudioAvatar() {
   const button = $("#studioGenerateAvatar");
-  if (!state.studio.result) return toast("请先生成原创口播。", "error");
+  if (!$("#studioCoverText").value.trim()) return toast("请先填写封面标题。", "error");
   const video = $("#studioPortraitFile").files?.[0];
   const selectedAudio = selectedStudioAvatarAudio();
   const audio = selectedAudio.file;
@@ -2528,7 +2528,7 @@ function coverLines(context, text, maxWidth) {
 }
 
 function downloadStudioCover() {
-  if (!state.studio.result) return toast("请先生成原创口播。", "error");
+  if (!$("#studioCoverText").value.trim()) return toast("请先填写封面标题。", "error");
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
   canvas.height = 1440;
@@ -2550,7 +2550,7 @@ function downloadStudioCover() {
   context.fillStyle = accent;
   context.fillRect(78, 1040, 924, 4);
   context.font = "600 34px PingFang SC, Microsoft YaHei, sans-serif";
-  context.fillText(state.studio.result.title || "每日对标雷达", 78, 1135);
+  context.fillText(state.studio.result?.title || "每日对标雷达", 78, 1135);
   context.fillStyle = "#aeb8c5";
   context.font = "500 28px PingFang SC, Microsoft YaHei, sans-serif";
   context.fillText("选题雷达 × 原创口播 × 数字人生产线", 78, 1220);
@@ -2763,6 +2763,7 @@ async function init() {
   if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = populateStudioVoices;
   state.selected = localStorage.getItem(spaceKey("radar-selected"));
   const opsTab = new URLSearchParams(location.search).get("抖音");
+  if (opsTab == null && new URLSearchParams(location.search).get("view") === "studio") switchView("studio");
   if (opsTab == null && new URLSearchParams(location.search).get("view") === "profile") switchView("profile");
   if (opsTab != null) {
     switchView("operations");

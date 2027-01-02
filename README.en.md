@@ -1,33 +1,51 @@
-# Short-Video Lead Workbench
+# Short-Video Growth Workbench
 
-[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ai-video-lead-workbench.html)
+[简体中文](README.md) · **English** · [Project page](https://a279679426.github.io/en/ai-video-lead-workbench.html)
 
-## How can I score short videos for a daily content shortlist?
+## Which audience questions should become your next video or client brief?
 
-Prioritize short-video topics using observable engagement, audience questions and recent account activity. Review the resulting shortlist in a daily report.
+Review video leads, Douyin comments, comparable creators and post results together. Build a daily shortlist for your own channel or use separate workspaces for client briefs and deliverables.
 
-```mermaid
-flowchart LR
-  A["Video metrics"] --> B["Scoring"] --> C["Account review"] --> D["Daily shortlist"]
-```
+### Start from the questions people ask
 
-## Test ranking in isolation
+For a weekend coffee workshop, set an audience, offer and filming format. Import examples from Douyin, Xiaohongshu, Bilibili or Kuaishou. Compare age, audience size and engagement, then check the creator’s recent posts to see if the topic holds up.
 
-The full server is missing `lib/accounts.mjs`. Test ranking and daily reports independently with Node.js 24 and no platform login.
+![Start from the questions people ask](docs/pool.png)
+
+### Turn a comment into a script
+
+“Can I use a regular kettle?” gives you a specific demonstration to film. Flag a follow-up, draft a reply and compare the topic against similar accounts, audience patterns and trends. Save the idea, then send it to the writing desk.
+
+![Turn a comment into a script](docs/ops.png)
+
+### Keep each brief grounded in evidence
+
+Give the coffee shop its own workspace. Record who the class is for, what can actually be demonstrated and how to book. Review the evidence behind a generated brief, edit it and print it. Settings and history stay with the right client.
+
+![Keep each brief grounded in evidence](docs/delivery.png)
+
+### After publishing, review the result
+
+Review sampled frames against a question about your own clip. Record post performance and check which topics led to concrete questions. Schedule collection, morning briefs and dashboard refreshes separately. Export a Markdown report or review history and model usage by workspace.
+
+### Ready to produce the video?
+
+The workbench still hands a selected idea to its built-in editor. For a standalone script, voice and cover workflow, use Production Studio. For cuts, previews and rendering from recorded footage, use the post-production tool.
+
+## Quick start
+
+Node.js 24 · http://127.0.0.1:4317
 
 ```sh
+git clone https://github.com/a279679426/ai-video-lead-workbench.git
+cd ai-video-lead-workbench
 npm ci
-node --test tests/radar.test.mjs
+npm test
+npm start
 ```
 
-Twelve offline cases cover ranking and time handling. Start with the recent post from a small account. Change its view count and compare the `scoreCandidate` result.
+[操作手册](GUIDE.zh-CN.md) · [Collector](COLLECTOR.md) · `npm run test:browser` (Chrome) · `npm run test:media` (FFmpeg)
 
-## Usage notes
+77 automated checks, two browser tests and one media test passed. Start with a manual lead. Rewriting, video diagnosis and scheduled collection require the relevant tools or service permissions. Screens use fictional data.
 
-12 scoring tests and three speech configuration tests passed. The full service is missing a module.
-
-Restore the module before running `npm start`. The browser extension, model service and media pipeline need separate configuration. Public engagement alone cannot establish sales.
-
-## Files and resources
-
-[lib/radar.mjs](lib/radar.mjs) · [tests/radar.test.mjs](tests/radar.test.mjs) · [public/index.html](public/index.html) · [COLLECTOR.md](COLLECTOR.md) · [Detailed guide (Chinese)](GUIDE.zh-CN.md)
+[Short Video Production Studio](https://github.com/a279679426/short-video-production-studio) · [Talking-Head Post-Production](https://github.com/a279679426/talking-head-video-pipeline)

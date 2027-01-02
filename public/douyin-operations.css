@@ -25,7 +25,7 @@ body[data-workbench-view="operations"] .top-actions > :not(#findFeature) { displ
 .ops-heading p, .ops-lead p, .ops-report header p { margin: 6px 0 0; color: var(--ops-muted); }
 .ops-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; border-bottom: 1px solid #dce1e7; padding-bottom: 9px; }
 .ops-tabs .ops-button { border-color: transparent; background: transparent; }
-.ops-tabs [aria-current="page"] { background: #101928; color: #fff; }
+#douyinOperations .ops-tabs .ops-button[aria-current="page"] { background: #101928; color: #fff; }
 .ops-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ops-button { padding: 8px 11px; border: 1px solid #cdd4dd; border-radius: 7px; background: white; color: var(--ink); font-size: 13px; line-height: 1.25; font-weight: 650; }
 .ops-button:hover { background: #f3f6fa; }

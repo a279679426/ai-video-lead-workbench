@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
+import path from "node:path";
+import os from "node:os";
+
+// Fake the file checks too. All subprocess calls below are supplied by the test.
+const fixture = await fs.mkdtemp(path.join(os.tmpdir(), "transcript-"));
+test.after(() => fs.rm(fixture, {recursive:true, force:true}));
+const env = { FFMPEG_BIN: path.join(fixture,"ffmpeg"), WHISPER_BIN: path.join(fixture,"whisper"),
+  WHISPER_MODEL: path.join(fixture,"model.bin"), DOUYIN_DTK_PYTHON: path.join(fixture,"python"),
+  DOUYIN_DTK_REPO: fixture };
+for (const f of Object.values(env)) if (f !== fixture) await fs.writeFile(f, "");
 
 import {
   cleanTranscript,
@@ -86,7 +96,7 @@ test("short Douyin share text resolves only the first redirect before calling th
   const calls = [];
   let bridgeAttempts = 0;
   const service = createDouyinTranscriptService({
-    rootDir: process.cwd(),
+    rootDir: process.cwd(), env, officialCliBin: path.join(fixture, "absent-cli"),
     runCommand: async (binary, args) => {
       calls.push({ binary, args });
       if (args.includes("--write-out")) {
@@ -134,7 +144,7 @@ test("short Douyin share text resolves only the first redirect before calling th
 test("short-link resolution falls back to GET when HEAD fails", async () => {
   const calls = [];
   const service = createDouyinTranscriptService({
-    rootDir: process.cwd(),
+    rootDir: process.cwd(), env, officialCliBin: path.join(fixture, "absent-cli"),
     runCommand: async (binary, args) => {
       calls.push({ binary, args });
       if (args.includes("--head")) throw new Error("HEAD unavailable");
@@ -155,7 +165,7 @@ test("short-link resolution falls back to GET when HEAD fails", async () => {
 test("25-minute source is transcribed in ordered chunks without truncation", async () => {
   const calls = [];
   const service = createDouyinTranscriptService({
-    rootDir: process.cwd(),
+    rootDir: process.cwd(), env, officialCliBin: path.join(fixture, "absent-cli"),
     resolveItem: async () => ({
       videoId: "7645719149989137716",
       title: "长视频",
@@ -188,7 +198,7 @@ test("25-minute source is transcribed in ordered chunks without truncation", asy
 test("videos over 30 minutes are rejected before download", async () => {
   let downloaded = false;
   const service = createDouyinTranscriptService({
-    rootDir: process.cwd(),
+    rootDir: process.cwd(), env, officialCliBin: path.join(fixture, "absent-cli"),
     resolveItem: async () => ({ durationMs: 30 * 60 * 1000 + 1 }),
     runCommand: async () => {
       downloaded = true;

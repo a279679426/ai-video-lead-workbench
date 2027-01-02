@@ -15,3 +15,6 @@ data/projects.json
 data/douyin-operations.json*
 data/douyin-browser-profile/
 .DS_Store
+
+data/*
+!data/benchmark-library.json
